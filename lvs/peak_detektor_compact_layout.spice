@@ -1,0 +1,85 @@
+* NGSPICE file created from peak_detektor_compact.ext - technology: sky130A
+
+.subckt peak_detektor_compact VCC ibias2 ibias1 RST VIN Vout Vhold GND
+X0 VCC ibias1 ibias1 VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X1 a_5960_800# VIN a_4562_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X2 a_4562_6600# VIN a_5960_800# VCC sky130_fd_pr__pfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=1
+X3 GND a_12334_6600# Vout GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X4 a_11818_6600# Vout a_11560_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=1
+X5 a_11560_6600# Vout a_11818_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=1
+X6 Vout ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X7 a_898_6600# a_5171_568# sky130_fd_pr__cap_mim_m3_1 l=39 w=39
+X8 a_11818_6600# Vout a_11560_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X9 VCC ibias2 a_11560_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X10 VCC ibias2 Vout VCC sky130_fd_pr__pfet_01v8 ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X11 a_618_760# a_5171_568# GND sky130_fd_pr__res_xhigh_po_0p69 l=1.7
+X12 Vout a_16971_568# sky130_fd_pr__cap_mim_m3_1 l=32 w=32
+X13 a_4562_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X14 GND a_9811_568# sky130_fd_pr__cap_mim_m3_1 l=32 w=32
+X15 a_5960_800# a_5960_800# GND GND sky130_fd_pr__nfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X16 VCC ibias1 a_898_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X17 a_5960_800# VIN a_4562_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=1
+X18 VCC ibias2 Vout VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X19 GND a_12334_6600# Vout GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X20 Vout a_12334_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X21 ibias1 ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X22 GND a_11818_6600# a_11818_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X23 a_11818_6600# a_11818_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X24 GND a_12334_6600# Vout GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X25 a_11560_6600# Vout a_11818_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X26 Vout ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X27 GND a_11818_6600# a_12334_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X28 Vout a_12334_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X29 VCC ibias2 ibias2 VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X30 a_618_760# a_5960_800# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X31 GND a_12334_6600# Vout GND sky130_fd_pr__nfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X32 a_12334_6600# a_11818_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X33 Vout a_12334_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X34 VCC ibias1 a_898_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X35 GND a_5960_800# a_5960_800# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X36 Vout a_12334_6600# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X37 a_4562_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X38 ibias2 ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X39 VCC ibias1 a_898_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X40 ibias2 ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X41 GND a_5960_800# a_618_760# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X42 a_11560_6600# Vhold a_12334_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X43 Vout ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X44 Vhold RST GND GND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=1
+X45 ibias1 ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X46 a_12334_6600# Vhold a_11560_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X47 VCC ibias1 a_4562_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X48 a_11560_6600# ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X49 a_898_6600# a_618_760# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X50 a_898_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X51 a_898_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X52 a_898_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X53 VCC ibias2 a_11560_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X54 VCC ibias1 ibias1 VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X55 a_618_760# Vhold a_4562_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X56 a_4562_6600# Vhold a_618_760# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X57 Vout ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X58 a_4562_6600# VIN a_5960_800# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X59 a_898_6600# a_618_760# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=2
+X60 GND a_618_760# a_898_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X61 a_898_6600# a_618_760# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X62 VCC ibias2 Vout VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X63 VCC ibias2 Vout VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X64 GND a_618_760# a_898_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X65 a_4562_6600# Vhold a_618_760# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X66 a_11560_6600# Vhold a_12334_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X67 a_12334_6600# Vhold a_11560_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X68 GND a_618_760# a_898_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X69 VCC ibias1 a_898_6600# VCC sky130_fd_pr__pfet_01v8 ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=2
+X70 Vhold a_9811_568# GND sky130_fd_pr__res_xhigh_po_0p69 l=1.7
+X71 Vhold a_898_6600# VCC VCC sky130_fd_pr__pfet_01v8 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=1
+X72 a_898_6600# a_618_760# GND GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X73 VCC ibias1 a_4562_6600# VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X74 a_618_760# Vhold a_4562_6600# VCC sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=1
+X75 a_11560_6600# ibias2 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X76 GND a_618_760# a_898_6600# GND sky130_fd_pr__nfet_01v8_lvt ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X77 a_12334_6600# a_16971_568# GND sky130_fd_pr__res_xhigh_po_0p69 l=1.7
+X78 a_898_6600# ibias1 VCC VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+X79 VCC ibias2 ibias2 VCC sky130_fd_pr__pfet_01v8 ad=0.725 pd=5.29 as=0.725 ps=5.29 w=5 l=2
+.ends
+
