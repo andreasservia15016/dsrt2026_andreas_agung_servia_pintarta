@@ -12,7 +12,7 @@ Tugas Mata Kuliah Desain Sistem Rangkaian Terpadu (DSRT) 2026
 
 Repositori ini berisi desain rangkaian **CMOS Active Peak Detector** dengan catu daya `1.8 V` menggunakan teknologi `sky130A`. Rangkaian dipakai untuk menangkap dan menahan nilai puncak tegangan input analog (`VIN`) pada kapasitor penahan (`Chold`), lalu menyangganya ke output (`Vout`) tanpa membebani kapasitor tersebut.
 
-Topologi yang dipakai menggunakan pMOS aktif di dalam *feedback loop* OTA, bukan dioda pasif. Alasannya sederhana: dioda PN biasa butuh tegangan maju sekitar `0.6 - 0.7 V` sehingga sinyal kecil tidak terbaca, selain itu di tegangan kerja `1.8 V` ruang tegangan (*headroom*) yang tersisa jadi sempit. Dengan pasangan input pMOS LVT dan transistor pengisi pMOS di dalam loop OTA, rangkaian tetap bisa membaca puncak sinyal kecil mulai puluhan milivolt sampai sekitar `1.2 V`.
+Topologi yang dipakai menggunakan pMOS aktif di dalam *feedback loop* OTA, bukan dioda pasif. Alasannya sederhana: dioda PN biasa butuh tegangan maju sekitar `0.6 - 0.7 V` sehingga sinyal kecil tidak terbaca, selain itu di tegangan kerja `1.8 V` ruang tegangan (*headroom*) yang tersisa jadi sempit. Dengan pasangan input pMOS LVT dan transistor pengisi pMOS di dalam loop OTA, rangkaian tetap bisa membaca puncak sinyal kecil mulai `50 mV` sampai sekitar `1.2 V`.
 
 Rangkaian terdiri dari tiga bagian utama (total 24 komponen):
 1. **OTA 1 (Penguat Loop):** OTA dua tingkat dengan pasangan input pMOS LVT (`M10`, `M1`) dan kompensasi Miller (`R2`, `C1` 3 pF) untuk mengatur pengisian kapasitor puncak.
@@ -26,7 +26,7 @@ Rangkaian terdiri dari tiga bagian utama (total 24 komponen):
 Repositori dibagi per bagian kerja (baik lewat folder di `main` maupun per *branch* Git):
 
 - `skematik/` (branch `skematik`) — File skematik utama `peak_detektor.sch`, simbol `peak_detektor.sym`, dan netlist SPICE.
-- `tb/` (branch `tb`) — Kumpulan 7 file testbench Xschem untuk uji sinyal PWL, sinus 1 Hz, multi-amplitudo, batas input minimum, batas maksimum, bandwidth, dan waktu reset.
+- `tb/` (branch `tb`) — Kumpulan 7 file testbench Xschem untuk uji sinyal PWL, sinus 1 Hz, multi-amplitudo, batas input minimum, batas maksimum, respons frekuensi, dan waktu reset.
 - `layout/` (branch `layout`) — Layout fisik Magic VLSI versi compact (`peak_detektor_compact.mag`), file GDSII, gambar layout, dan skrip Tcl pembangun layout.
 - `lvs/` (branch `lvs`) — Laporan hasil pengecekan DRC, aturan antena, dan LVS Netgen antara layout dengan skematik.
 - `hasil_uji/` (branch `hasil-uji`) — Netlist ekstraksi parasitik layout (`PEX`), log simulasi Ngspice pasca-layout, serta grafik hasil pengujian.
@@ -47,7 +47,7 @@ Pada revisi layout compact ini:
 
 ## Ringkasan Hasil Uji dari Ekstraksi Layout (Post-Layout)
 
-Pengujian dilakukan ulang memakai netlist hasil ekstraksi parasitik kapasitansi dari layout (`peak_detektor_compact_pex.spice`) pada kondisi `VCC = 1.8 V`, `ibias1 = ibias2 = 10 uA`, suhu `27 C`, corner `tt`:
+Pengujian dilakukan memakai netlist hasil ekstraksi parasitik kapasitansi dari layout (`peak_detektor_compact_pex.spice`) pada kondisi `VCC = 1.8 V`, `ibias1 = ibias2 = 10 uA`, suhu `27 C`, corner `tt`:
 
 | Parameter | Hasil Pra-Layout (Skematik) | Hasil Pasca-Layout (Ekstraksi Layout) | Catatan Uji |
 |---|---|---|---|
@@ -56,12 +56,11 @@ Pengujian dilakukan ulang memakai netlist hasil ekstraksi parasitik kapasitansi 
 | Deteksi Puncak PWL (target 0.80 V) | 0.8246 V | 0.8111 V | Overshoot turun dari 24.6 mV ke 11.1 mV |
 | Selisih Buffer `\|Vhold - Vout\|` | 0.045 mV | 0.037 mV | Saat menahan puncak 0.8 V |
 | Deteksi Sinus 1 Hz (target 0.80 V) | 0.8002 V | 0.8003 V | Error DC < 0.3 mV |
-| Batas Input Minimum Teruji | 50 mV (terbaca 60.2 mV) | 50 mV (terbaca 44.7 mV) | Mulai rapi pada >= 100 mV (92.3 mV) |
-| Batas Input Maksimum Teruji | 1.20 V (terbaca 1.1859 V) | 1.20 V (terbaca 1.2205 V) | Sinyal segitiga bertahap 0.5 - 1.2 V |
-| Error Frekuensi @ 100 kHz | +1.50% (0.8120 V) | +1.75% (0.8140 V) | Sinus 0 - 0.8 V |
-| Error Frekuensi @ 200 kHz | +3.46% (0.8277 V) | +2.73% (0.8219 V) | Batas kerja error < 5% sekitar 200-300 kHz |
-| Waktu Reset (Fall Time 90% - 10%) | 33.38 ns | 35.58 ns | Pengosongan dari 1.21 V |
-| Waktu Settling Reset ke 10 mV | 86.57 ns | 92.20 ns | Lebar pulsa RST >= 100 ns sudah cukup |
+| Rentang Input Minimum Teruji | 50 mV | 50 mV (terbaca 52.2 mV) | Segitiga 50 mV - 500 mV |
+| Rentang Input Maksimum Teruji | 1.20 V | 1.20 V (terbaca 1.1983 V) | Segitiga 0.5 V - 1.2 V |
+| Daerah Frekuensi Datar (Flat) | 100 Hz - 200 kHz | 100 Hz - 300 kHz | Respon rata di sekitar 0.80 V |
+| Frekuensi Cut-off (-3 dB) | ~1.42 MHz | ~1.36 MHz | Turun melewati 0.566 V (0.80 / sqrt(2)) |
+| Waktu Reset `Vhold` (ke < 10 mV) | 86.57 ns (fall 33.4 ns) | 92.20 ns (fall 35.6 ns) | Buffer `Vout` ikut selesai di ~428 ns |
 | Luas Layout | - | 111.40 x 46.60 um (5191.24 um^2) | DRC = 0, LVS = Match |
 
 ### Contoh Grafik Simulasi Pasca-Layout
@@ -72,10 +71,13 @@ Pengujian dilakukan ulang memakai netlist hasil ekstraksi parasitik kapasitansi 
 **2. Uji Segitiga Bertahap sampai Batas Atas 1.2 V**
 ![Segitiga Maksimum Post-Layout](hasil_uji/grafik/post_tri_max.png)
 
-**3. Perbandingan Respons Frekuensi (Pra-Layout vs Pasca-Layout)**
+**3. Respons Frekuensi (100 Hz – 20 MHz) & Gelombang pada 100 kHz**
 ![Bandwidth Post-Layout](hasil_uji/grafik/post_bandwidth_sweep.png)
 
-Grafik lengkap untuk uji sinyal kecil, 3 gelombang sinus 1 Hz, dan waktu reset ada di folder [`hasil_uji/`](hasil_uji/).
+**4. Detail Waktu Pengosongan Reset (Skala Nanodetik)**
+![Waktu Reset Post-Layout](hasil_uji/grafik/post_reset_time.png)
+
+Grafik lengkap untuk uji sinyal kecil (`50 mV - 500 mV`) dan 3 gelombang sinus `1 Hz` ada di folder [`hasil_uji/`](hasil_uji/).
 
 ---
 

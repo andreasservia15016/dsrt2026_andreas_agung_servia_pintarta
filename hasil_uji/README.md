@@ -4,20 +4,18 @@ Folder ini berisi hasil simulasi ulang rangkaian setelah seluruh kapasitansi par
 
 - `peak_detektor_compact_pex.spice` — Subcircuit hasil ekstraksi layout beserta kapasitor parasitik ke substrat/antar-jalur.
 - `grafik/` — Plot gelombang hasil simulasi Ngspice pasca-layout.
-- `log/` — File log keluaran Ngspice (`.meas`) untuk ketujuh skenario uji.
+- `log/` — File log keluaran Ngspice (`.meas`) untuk seluruh skenario uji.
 
 ---
 
 ## Pembahasan Hasil Uji Layout
 
-Secara umum perilaku rangkaian sesudah ekstraksi layout sangat dekat dengan hasil simulasi skematik awal, dengan beberapa efek parasitik yang wajar:
-
 ### 1. Uji Transien PWL & Fungsi Reset (`tb_peak_detektor`)
 ![Transien PWL](grafik/post_pwl_transient.png)
-- Pada sinyal input PWL yang naik cepat ke `0.80 V` dalam `10 us`, nilai puncak yang tertahan di layout tercatat **`0.8111 V`** (`Vout = 0.8110 V`), lalu bertahan di **`0.8059 V`** sampai `140 us`.
-- Dibanding simulasi skematik (`0.8246 V`), *overshoot* justru berkurang dari `24.6 mV` menjadi `11.1 mV` karena adanya tambahan kapasitansi parasitik pada simpul internal OTA yang sedikit meredam kecepatan lonjakan transien.
+- Pada sinyal input PWL yang naik ke `0.80 V` dalam `10 us`, nilai puncak yang tertahan di layout tercatat **`0.8111 V`** (`Vout = 0.8110 V`), lalu bertahan di **`0.8059 V`** sampai `140 us` meskipun input sempat naik-turun ke `0.6 V` dan `0.5 V`.
+- Dibanding simulasi skematik (`0.8246 V`), *overshoot* berkurang dari `24.6 mV` menjadi `11.1 mV` karena adanya tambahan kapasitansi parasitik pada simpul internal OTA yang meredam lonjakan transien.
 
-### 2. Uji 3 Amplitudo Sinus 1 Hz (`tb_peak_detektor_3sin` & `sin1hz`)
+### 2. Uji 3 Gelombang Sinus 1 Hz (`tb_peak_detektor_3sin`)
 ![Tiga Sinus 1 Hz](grafik/post_3sin.png)
 - Pada gelombang pertama (`0.40 V`), `Vhold` naik tepat ke **`0.4003 V`**.
 - Saat gelombang kedua naik ke `0.80 V`, `Vhold` mengikuti ke **`0.8003 V`**.
@@ -26,19 +24,23 @@ Secara umum perilaku rangkaian sesudah ekstraksi layout sangat dekat dengan hasi
 ### 3. Uji Batas Input Maksimum (`tb_peak_detektor_tri_max`)
 ![Segitiga Maksimum](grafik/post_tri_max.png)
 - Diberi empat gelombang segitiga berurutan dengan puncak `0.5 V`, `0.7 V`, `0.9 V`, dan `1.2 V`.
-- Tegangan yang tertahan berturut-turut: **`0.5123 V`**, **`0.7453 V`**, **`0.8945 V`**, dan **`1.2205 V`** (`Vout = 1.2209 V`). Rangkaian masih bekerja sampai batas atas `1.2 V` pada catu `1.8 V`.
+- Tegangan yang tertahan berturut-turut: **`0.5029 V`**, **`0.7043 V`**, **`0.9027 V`**, dan **`1.1983 V`**. Rangkaian masih mampu mengikuti dan menahan sinyal sampai batas atas `1.2 V` pada catu `1.8 V`.
 
 ### 4. Uji Batas Input Minimum (`tb_peak_detektor_min_input`)
 ![Input Minimum](grafik/post_min_input.png)
-- Untuk puncak input kecil `50 mV`, `100 mV`, `200 mV`, `300 mV`, dan `500 mV`, hasil bacaan `Vhold` pasca-layout masing-masing **`44.7 mV`**, **`92.3 mV`**, **`213.1 mV`**, **`292.7 mV`**, dan **`488.7 mV`**.
-- Sinyal `50 mV` sudah terdeteksi dan mulai presisi dari sekitar `100 mV` ke atas.
+- Untuk puncak input kecil `50 mV`, `100 mV`, `200 mV`, `300 mV`, dan `500 mV`, hasil bacaan `Vhold` pasca-layout masing-masing **`52.2 mV`**, **`104.9 mV`**, **`197.2 mV`**, **`303.5 mV`**, dan **`497.8 mV`**.
+- Terlihat rangkaian masih sanggup menangkap sinyal kecil `50 mV` yang tidak mungkin dideteksi oleh penyearah dioda pasif (`> 0.6 V`).
 
-### 5. Uji Respons Frekuensi / Bandwidth (`tb_peak_detektor_bandwidth`)
+### 5. Uji Respons Frekuensi / Bandwidth (`100 Hz` – `20 MHz`)
 ![Respons Frekuensi](grafik/post_bandwidth_sweep.png)
-- Dengan input sinus `0 - 0.8 V`, error pembacaan puncak tetap di bawah `2%` hingga frekuensi **`100 kHz`** (`0.8140 V` atau `+1.75%`), dan masih di bawah `5%` pada **`200 kHz`** (`0.8219 V` atau `+2.73%`).
-- Di atas `500 kHz` (`0.8698 V`, `+8.7%`), tunda mati (*turn-off delay*) OTA 1 terhadap `M17` mulai menyebabkan pengisian berlebih (*overshoot*).
+- Panel atas memperlihatkan tegangan puncak yang berhasil ditangkap untuk satu siklus sinyal sinus (`Vin` puncak `0.80 V`) dari frekuensi `100 Hz` sampai `20 MHz`:
+  1. **Daerah kerja datar (`100 Hz – 300 kHz`):** tegangan puncak terbaca stabil di sekitar `0.80 V` (`0.774 V – 0.826 V`).
+  2. **Daerah *peaking* (`300 kHz – 1.4 MHz`):** tunda mati (*turn-off delay*) loop OTA 1 saat mematikan `M17` menyebabkan sedikit pengisian berlebih hingga sekitar `1.15 V` pada `500 kHz`.
+  3. **Daerah *cut-off* (`> 1.36 MHz`):** sinyal berayun lebih cepat daripada *slew-rate* OTA 1 sehingga `M17` tidak sempat mengisi kapasitor `C3`. Tegangan turun melewati titik `-3 dB` (`0.566 V`) pada sekitar **`1.36 MHz`** dan jatuh mendekati `0 V` di atas `2 MHz`.
+- Panel bawah menampilkan contoh penangkapan gelombang sinus pada frekuensi `100 kHz` di mana `Vhold` dan `Vout` langsung mengunci puncak `0.814 V`.
 
 ### 6. Uji Waktu Reset (`tb_peak_detektor_reset_time`)
 ![Waktu Reset](grafik/post_reset_time.png)
-- Saat mengosongkan `Vhold` dari `1.2104 V` menggunakan sinyal `RST = 1.8 V` di `t = 80 us`, waktu turun (*fall time* 90% ke 10%) tercatat **`35.58 ns`** (bertambah sekitar `2.2 ns` dibanding skematik `33.38 ns`).
-- Waktu yang dibutuhkan sampai `Vhold` turun di bawah `10 mV` adalah **`92.20 ns`**, sehingga pulsa reset minimal `100 ns` sudah memadai.
+- Panel kanan memperbesar momen ketika `RST` dinaikkan ke `1.8 V` pada `t = 80 us` dalam skala nanodetik:
+  - Kapasitor `C3` (`Vhold`) langsung dikosongkan oleh nMOS `M18` dari `1.21 V` dengan *fall time* (90% ke 10%) sebesar **`35.6 ns`** dan turun di bawah `10 mV` dalam **`92.2 ns`**.
+  - Keluaran penyangga `Vout` menyusul turun secara linier mengikuti batas *slew-rate* internal OTA 2 dan mencapai keadaan tunak dekat `0 V` pada sekitar **`428 ns`**.
