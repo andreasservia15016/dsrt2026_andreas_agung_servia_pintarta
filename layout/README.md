@@ -5,9 +5,14 @@ Folder ini berisi desain layout fisik rangkaian pada Magic VLSI (`sky130A`):
 - `peak_detektor_compact.gds` — File GDSII hasil ekspor dari Magic.
 - `peak_detektor_compact.ext` — File hasil ekstraksi Magic.
 - `build_compact.tcl` — Skrip Tcl Magic yang dipakai untuk membangun geometri dan jalur routing secara terukur.
-- `peak_detektor_compact.png` — Gambar tampilan layout.
+- `peak_detektor_compact.png` — Gambar tampilan layout lengkap seluruh layer.
+- `layout_nwell_pwell.png` — Gambar tampilan bagian bawah (tanpa penutup kapasitor MIM `met3`/`met4`) untuk memperlihatkan pembagian N-Well, P-Well, transistor, dan jalur routing.
 
+**Tampilan Lengkap (Semua Layer + MIM Cap):**
 ![Layout Peak Detector Compact](peak_detektor_compact.png)
+
+**Tampilan Dalam (N-Well, P-Well, Transistor & Routing):**
+![Layout N-Well dan P-Well](layout_nwell_pwell.png)
 
 ## Teknik Layout yang Dipakai
 

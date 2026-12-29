@@ -31,9 +31,26 @@ Repositori dibagi per bagian kerja (baik lewat folder di `main` maupun per *bran
 
 ---
 
+## Tampilan Skematik & Testbench (Xschem)
+
+**Skematik Utama (`peak_detektor.sch`)**
+![Skematik Peak Detector Xschem](skematik/xschem_peak_detektor.png)
+
+**Simbol Blok (`peak_detektor.sym`)**
+![Simbol Peak Detector Xschem](skematik/xschem_peak_detektor_sym.png)
+
+**Testbench & Gelombang di Xschem (`tb_peak_detektor.sch`)**
+![Testbench Xschem](tb/xschem_tb_peak_detektor.png)
+
+---
+
 ## Tampilan Layout Fisik (`111.40 x 46.60 um`)
 
+**1. Tampilan Lengkap Seluruh Layer (Termasuk 3 Kapasitor MIM Over-the-Cell)**
 ![Layout Peak Detector Compact](layout/peak_detektor_compact.png)
+
+**2. Tampilan Dalam Tanpa Penutup MIM (`met3`/`met4` disembunyikan agar N-Well & P-Well jelas)**
+![Layout N-Well dan P-Well](layout/layout_nwell_pwell.png)
 
 Pada revisi layout compact ini:
 - Semua 11 transistor pMOS digabung ke dalam **satu N-Well** yang sama karena seluruh terminal bulk pMOS terhubung ke `VCC`.
