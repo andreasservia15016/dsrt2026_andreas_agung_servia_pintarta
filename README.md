@@ -5,6 +5,10 @@ Folder ini menyimpan skematik utama dan simbol blok peak detector:
 - `peak_detektor.sym` — Simbol subcircuit 8 pin (`VCC`, `GND`, `VIN`, `RST`, `ibias1`, `ibias2`, `Vhold`, `Vout`).
 - `peak_detektor_sch.spice` — Netlist SPICE hasil ekspor dari Xschem untuk keperluan LVS.
 
+![Skematik Xschem](skematik/xschem_peak_detektor.png)
+
+![Simbol Xschem](skematik/xschem_peak_detektor_sym.png)
+
 ## Cara Kerja Rangkaian
 
 Rangkaian dibangun dari 24 komponen (`18` MOSFET, `3` kapasitor MIM, dan `3` resistor *high-resistance poly*):
