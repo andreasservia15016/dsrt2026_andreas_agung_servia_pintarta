@@ -2,8 +2,6 @@
 
 Tugas Mata Kuliah Desain Sistem Rangkaian Terpadu (DSRT) 2026
 
-- Nama: Andreas Agung Servia Pintarta
-- NRP: 5022241028
 - PDK / Tools: SkyWater SKY130A (130 nm), Xschem, Ngspice, Magic VLSI, Netgen
 
 ---
