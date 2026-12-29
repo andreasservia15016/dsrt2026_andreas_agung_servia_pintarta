@@ -2,6 +2,8 @@
 
 Folder ini berisi 7 skematik testbench Xschem untuk menguji batas kerja rangkaian pada berbagai bentuk sinyal. Semua testbench memakai `VCC = 1.8 V`, arus bias `ibias1 = ibias2 = 10 uA`, dan model corner `tt`.
 
+![Tampilan Testbench Xschem](tb/xschem_tb_peak_detektor.png)
+
 ## Daftar File Testbench
 
 1. `tb_peak_detektor.sch`
